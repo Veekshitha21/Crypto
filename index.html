@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptography Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Cryptography Project</h1>
+            <p>Encrypt and Decrypt using Multiplication & Hill Ciphers</p>
+        </header>
+
+        <div class="content">
+            <!-- Tab Navigation -->
+            <div class="tabs">
+                <button class="tab-button active" data-tab="multiplication">
+                    Multiplication Cipher
+                </button>
+                <button class="tab-button" data-tab="hill">
+                    Hill Cipher
+                </button>
+            </div>
+
+            <!-- Multiplication Cipher Tab -->
+            <div id="multiplication" class="tab-content active">
+                <div class="card">
+                    <h2>Multiplication Cipher</h2>
+                    <p class="description">Encrypts text using a single integer key that must be coprime with 26</p>
+                    
+                    <div class="form-group">
+                        <label for="mult-plaintext">Plaintext (lowercase letters):</label>
+                        <textarea id="mult-plaintext" placeholder="Enter text to encrypt..." rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mult-key">Key (must be coprime with 26):</label>
+                        <input type="number" id="mult-key" placeholder="e.g., 5, 7, 11, 15, 17, 19, 21, 23, 25" min="1" max="25">
+                        <small>Valid keys: 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25</small>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-encrypt" onclick="encryptMultiplication()">Encrypt</button>
+                        <button class="btn btn-decrypt" onclick="decryptMultiplication()">Decrypt</button>
+                    </div>
+
+                    <div class="result-section" id="mult-result" style="display:none;">
+                        <div class="result-item">
+                            <label>Ciphertext:</label>
+                            <div class="result-box" id="mult-cipher"></div>
+                        </div>
+                        <div class="result-item">
+                            <label>Decrypted Text:</label>
+                            <div class="result-box" id="mult-decrypted"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hill Cipher Tab -->
+            <div id="hill" class="tab-content">
+                <div class="card">
+                    <h2>Hill Cipher (2x2)</h2>
+                    <p class="description">Encrypts text using a 2x2 matrix key. Default key: [[3,3],[2,5]]</p>
+                    
+                    <div class="form-group">
+                        <label for="hill-plaintext">Plaintext (lowercase letters):</label>
+                        <textarea id="hill-plaintext" placeholder="Enter text to encrypt..." rows="4"></textarea>
+                    </div>
+
+                    <div class="key-matrix">
+                        <h3>Key Matrix (2x2):</h3>
+                        <div class="matrix-inputs">
+                            <div class="matrix-row">
+                                <input type="number" class="matrix-input" id="key-00" value="3" placeholder="k[0][0]">
+                                <input type="number" class="matrix-input" id="key-01" value="3" placeholder="k[0][1]">
+                            </div>
+                            <div class="matrix-row">
+                                <input type="number" class="matrix-input" id="key-10" value="2" placeholder="k[1][0]">
+                                <input type="number" class="matrix-input" id="key-11" value="5" placeholder="k[1][1]">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-encrypt" onclick="encryptHill()">Encrypt</button>
+                        <button class="btn btn-decrypt" onclick="decryptHill()">Decrypt</button>
+                        <button class="btn btn-reset" onclick="resetHillKey()">Reset Key</button>
+                    </div>
+
+                    <div class="result-section" id="hill-result" style="display:none;">
+                        <div class="result-item">
+                            <label>Ciphertext:</label>
+                            <div class="result-box" id="hill-cipher"></div>
+                        </div>
+                        <div class="result-item">
+                            <label>Decrypted Text:</label>
+                            <div class="result-box" id="hill-decrypted"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <h3>About These Ciphers</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Multiplication Cipher</h4>
+                    <p>A substitution cipher where each character is multiplied by a key value modulo 26. The key must be coprime with 26 to ensure reversibility.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Hill Cipher</h4>
+                    <p>A polygraphic substitution cipher that encrypts pairs of characters using matrix multiplication. Uses a 2x2 key matrix for this implementation.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
